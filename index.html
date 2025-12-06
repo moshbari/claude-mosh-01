@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notebook App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 My Notebook</h1>
+        </header>
+
+        <div class="controls">
+            <button id="newNoteBtn" class="btn btn-primary">New Text Note</button>
+            <button id="voiceNoteBtn" class="btn btn-secondary">
+                <span id="voiceBtnText">🎤 Record Voice Note</span>
+            </button>
+        </div>
+
+        <div id="noteEditor" class="note-editor hidden">
+            <input type="text" id="noteTitle" placeholder="Note Title" class="note-title">
+            <textarea id="noteContent" placeholder="Start typing your note..." class="note-content"></textarea>
+            <div class="editor-actions">
+                <button id="saveNoteBtn" class="btn btn-success">Save Note</button>
+                <button id="cancelNoteBtn" class="btn btn-cancel">Cancel</button>
+            </div>
+        </div>
+
+        <div id="voiceRecorder" class="voice-recorder hidden">
+            <div class="recording-status">
+                <span id="recordingIndicator" class="recording-indicator"></span>
+                <span id="recordingText">Click to start recording...</span>
+            </div>
+            <div class="voice-actions">
+                <button id="startRecordingBtn" class="btn btn-record">Start Recording</button>
+                <button id="stopRecordingBtn" class="btn btn-stop hidden">Stop Recording</button>
+                <button id="cancelRecordingBtn" class="btn btn-cancel">Cancel</button>
+            </div>
+            <div id="transcriptionResult" class="transcription-result hidden">
+                <h3>Transcription:</h3>
+                <p id="transcriptionText"></p>
+                <button id="saveTranscriptionBtn" class="btn btn-success">Save as Note</button>
+            </div>
+        </div>
+
+        <div class="notes-list">
+            <h2>Your Notes</h2>
+            <div id="notesList"></div>
+            <div id="emptyState" class="empty-state">
+                <p>No notes yet. Create your first note!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
